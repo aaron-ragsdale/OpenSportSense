@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="OpenSportSense develops accessible sports technology, browser-based games, open hardware and local-first tools for training and learning."><meta name="theme-color" content="#f2f4f3"><link rel="icon" type="image/webp" href="assets/branding/oss-orbit-icon.webp"><title>OpenSportSense | Sports technology you can own</title><style>
+@font-face{font-family:Oswald;src:url('assets/fonts/oswald-bold.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
 :root {
   color-scheme: light;
   --page:#f2f4f3; --surface:#ffffff; --ink:#14221d; --muted:#4d5c55;
@@ -7,7 +8,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,sans-serif;letter-spacing:.012em}
 main,header,footer{width:100%;max-width:1560px;margin-inline:auto;padding-inline:clamp(20px,4vw,64px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--border)}
 .brand{display:block;position:relative;width:clamp(220px,23vw,285px);height:52px;overflow:hidden;flex-shrink:0}
@@ -16,27 +17,27 @@ header a,footer a{color:inherit;text-decoration:none}
 nav{display:flex;gap:clamp(16px,2.5vw,36px);flex-wrap:wrap;font-size:.96rem;font-weight:600}
 nav a:hover,footer a:hover,.text-link:hover{color:var(--accent);text-decoration:underline}
 .eyebrow{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:750}
-.hero{min-height:68vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(36px,5vw,80px);padding:clamp(58px,6vw,100px) 0}
-h1{font-size:clamp(3.25rem,5.7vw,6.2rem);line-height:1.02;letter-spacing:-.07em;margin:22px 0 26px}
+.hero{min-height:60vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(36px,5vw,80px);padding:clamp(58px,6vw,100px) 0}
+h1{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(3.1rem,6vw,6rem);line-height:1.13;letter-spacing:.035em;margin:22px 0 26px}
 h1 em{font-style:normal;color:var(--accent)}
 p{color:var(--muted);line-height:1.7;max-width:68ch;font-size:1.08rem}
 .hero p{max-width:62ch;font-size:clamp(1.08rem,1.45vw,1.25rem)}
 .button{display:inline-block;background:var(--mint);color:#10241a;padding:16px 26px;border-radius:8px;text-decoration:none;font-weight:750;margin-top:16px}
 .button:hover{background:#0dd397}
 .section{padding:clamp(64px,6.5vw,100px) 0;border-top:1px solid var(--border);scroll-margin-top:18px}
-.section h2{font-size:clamp(2rem,3.75vw,3.6rem);line-height:1.1;letter-spacing:-.055em;margin:8px 0 24px}
+.section h2{font-size:clamp(2rem,3.75vw,3.6rem);line-height:1.1;letter-spacing:-.012em;margin:8px 0 24px}
 .section>p{max-width:82ch;margin:0 0 36px}
 .section>p:has(+p){margin-bottom:12px}
 .features,.deployment-options,.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.1vw,32px);align-items:stretch}
 .tile{display:flex;flex-direction:column;gap:14px;min-width:0;border:1px solid var(--border);border-radius:14px;padding:clamp(24px,2.2vw,36px);background:var(--surface);box-shadow:0 3px 10px #14221d05}
-.tile h3{font-size:1.4rem;margin:0;letter-spacing:-.035em;line-height:1.2}
+.tile h3{font-size:1.4rem;margin:0;letter-spacing:.005em;line-height:1.2}
 .tile p{margin:0;font-size:1rem}
 .tile .text-link{margin-top:auto;padding-top:12px}
 .label{font-size:.78rem;color:var(--accent);font-weight:750;letter-spacing:.035em}
 .text-link,.catalog .actions a{color:var(--accent);font-weight:700;text-decoration:none}
-.deployment-subtitle{font-size:clamp(1.2rem,2.2vw,1.65rem);color:var(--accent);letter-spacing:-.025em;margin:0 0 18px}
+.deployment-subtitle{font-size:clamp(1.2rem,2.2vw,1.65rem);color:var(--accent);letter-spacing:.005em;margin:0 0 18px}
 .plan{gap:15px}
-.plan .plan-price{font-size:clamp(1.8rem,2.5vw,2.35rem);line-height:1.12;font-weight:760;letter-spacing:-.045em;color:var(--ink)}
+.plan .plan-price{font-size:clamp(1.8rem,2.5vw,2.35rem);line-height:1.12;font-weight:760;letter-spacing:-.015em;color:var(--ink)}
 .plan .plan-price span{display:block;font-size:.88rem;line-height:1.5;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:8px}
 .plan .label{letter-spacing:.06em;text-transform:uppercase}
 .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:.95rem;line-height:1.6;color:var(--muted)}
@@ -56,7 +57,7 @@ p{color:var(--muted);line-height:1.7;max-width:68ch;font-size:1.08rem}
 .comparison td{color:var(--muted)}
 .comparison tbody tr:nth-child(even){background:#f7f9f8}
 .data-options{margin-top:30px;border:1px solid var(--border);border-radius:14px;padding:clamp(24px,3vw,40px);background:var(--surface)}
-.data-options h3{margin:0 0 12px;font-size:1.45rem;letter-spacing:-.035em}
+.data-options h3{margin:0 0 12px;font-size:1.45rem;letter-spacing:.005em}
 .data-options p{font-size:1rem;margin:0;max-width:98ch}
 .data-options p+p{margin-top:14px}
 .filter{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
@@ -82,7 +83,7 @@ a:focus-visible,.filter button:focus-visible,.comparison:focus-visible{outline:3
 [hidden]{display:none!important}
 @media(max-width:1000px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.deployment-options{grid-template-columns:1fr}.plan{padding:28px}}
 @media(max-width:850px){.features{grid-template-columns:1fr}.hub-panel{grid-template-columns:1fr}.hero{min-height:auto;padding:54px 0 68px}}
-@media(max-width:620px){header{padding-block:16px;gap:12px}.brand{width:230px;height:46px}nav{gap:16px;font-size:.88rem}.catalog{grid-template-columns:1fr}.section{padding:50px 0}.tile{padding:24px}.hero h1{font-size:clamp(3rem,10vw,4rem)}.comparison th,.comparison td{padding:12px 14px}}
+@media(max-width:620px){header{padding-block:16px;gap:12px}.brand{width:230px;height:46px}nav{gap:16px;font-size:.88rem}.catalog{grid-template-columns:1fr}.section{padding:50px 0}.tile{padding:24px}.hero h1{font-size:clamp(2.35rem,12vw,4.2rem)}.comparison th,.comparison td{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Animated, illustrative motion analysis vignette. */
@@ -92,23 +93,24 @@ a:focus-visible,.filter button:focus-visible,.comparison:focus-visible{outline:3
 .demo-top{border-bottom:1px solid #2c493c}.demo-title{font-size:.83rem;font-weight:700;white-space:nowrap;color:#edf7ee;display:flex;align-items:center;gap:7px}
 .demo-status{width:7px;height:7px;border-radius:50%;background:#13e8a1;box-shadow:0 0 8px #13e8a188}
 .demo-mode{font-size:.7rem;color:#a7c7b6;border:1px solid #375548;border-radius:4px;padding:3px 6px}
-.demo-layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);min-width:0}
-.demo-scene{min-width:0;aspect-ratio:5/6;background:#0c1814;display:grid;align-items:center}
-.demo-scene canvas{display:block;width:100%;height:auto;aspect-ratio:5/6}
+.demo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(116px,26%);min-width:0}
+.demo-scene{min-width:0;aspect-ratio:4/3;background:#0c1814;display:grid;align-items:center}
+.demo-scene canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .demo-metrics{display:flex;flex-direction:column;gap:0;min-width:0;border-left:1px solid #2c493c;padding:12px 14px}
-.demo-stat{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid #2c493c;min-width:0}
+.demo-stat{display:flex;flex-direction:column;gap:4px;padding:9px 0;border-bottom:1px solid #2c493c;min-width:0}
 .demo-stat>span,.demo-chart>span{font-size:clamp(.65rem,1vw,.9rem);color:#a9c1b4;white-space:nowrap;font-weight:500}
-.demo-stat strong{font-size:clamp(1.15rem,2.5vw,2.2rem);font-weight:650;letter-spacing:-.06em;line-height:1.1;color:#eaf6ee;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo-stat strong{font-size:clamp(1.15rem,2.2vw,1.85rem);font-weight:650;letter-spacing:-.06em;line-height:1.1;color:#eaf6ee;font-variant-numeric:tabular-nums;white-space:nowrap}
 .demo-stat strong small{font-size:.6rem;color:#9ab8a9;letter-spacing:0;margin-left:3px;text-transform:none}
 .demo-phase strong{color:#49f3b5;font-size:clamp(.8rem,1.6vw,1.05rem);letter-spacing:-.01em}
 .demo-chart{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;padding-top:10px}
-.demo-trace{display:flex;align-items:flex-end;gap:2px;height:52px;border-bottom:1px solid #375548;padding-bottom:2px;overflow:hidden}
+.demo-trace{display:flex;align-items:flex-end;gap:2px;height:38px;border-bottom:1px solid #375548;padding-bottom:2px;overflow:hidden}
 .demo-trace i{flex:1;min-width:1px;background:linear-gradient(180deg,#49f3b5,#247b5e);border-radius:2px 2px 0 0}
 .demo-bottom{border-top:1px solid #2c493c;font-size:.66rem;color:#abc0b4}
 .demo-bottom button{border:1px solid #3f6151;background:#16271f;color:#dcece3;font:inherit;padding:5px 10px;border-radius:5px;cursor:pointer;min-width:50px}
 .demo-bottom button:hover{border-color:#49f3b5}.demo-bottom button:focus-visible{outline:2px solid #49f3b5;outline-offset:2px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:36px}.athlete-demo{max-width:590px;margin:0 auto}.hero h1{max-width:none}}
-@media(max-width:480px){.demo-top,.demo-bottom{padding:8px}.demo-metrics{padding:3px 6px}.demo-stat{padding:5px 0}.demo-chart{padding-top:5px;gap:4px}.demo-trace{height:23px}}
+@media(max-width:1100px){.demo-stat{padding:6px 0}.demo-metrics{padding:8px 10px}.demo-trace{height:28px}}
+@media(max-width:480px){.demo-layout{grid-template-columns:minmax(0,1fr) minmax(90px,27%)}.demo-top,.demo-bottom{padding:8px}.demo-metrics{padding:3px 6px}.demo-stat{padding:5px 0}.demo-chart{padding-top:5px;gap:4px}.demo-trace{height:23px}}
 
 </style></head>
 <body><header><a class="brand" href="./" aria-label="OpenSportSense home"><img src="assets/branding/opensportsense-wordmark.webp" width="1774" height="887" alt="OpenSportSense"></a><nav aria-label="Main navigation"><a href="#platform">Deployment</a><a href="#apps">Explore tools</a><a href="#hub">Local hub</a></nav></header>
@@ -116,7 +118,7 @@ a:focus-visible,.filter button:focus-visible,.comparison:focus-visible{outline:3
 <section class="hero"><div><div class="eyebrow">Sports × Technology × Learning</div><h1>Move. Play.<br><em>Learn.</em> Create.</h1><p>We explore how accessible sports technology can help people understand movement, improve how they play and train, discover new ways to learn, and create their own interactive experiences.</p><a class="button" href="#apps">Explore the tools</a></div><figure class="athlete-demo" aria-label="Illustrative sports motion tracking demonstration">
   <div class="demo-top"><span class="demo-title"><span class="demo-status"></span> Motion tracking</span><span class="demo-mode">Simulation</span></div>
   <div class="demo-layout">
-    <div class="demo-scene"><canvas id="athlete-demo" width="300" height="360" role="img" aria-label="Abstract athlete shooting a basketball with tracked joint landmarks and a curved ball trajectory">Abstract athlete shooting a basketball with illustrative motion landmarks.</canvas></div>
+    <div class="demo-scene"><canvas id="athlete-demo" width="480" height="360" role="img" aria-label="Abstract athlete shooting a basketball with tracked joint landmarks and a curved ball trajectory">Abstract athlete shooting a basketball with illustrative motion landmarks.</canvas></div>
     <div class="demo-metrics">
       <div class="demo-stat"><span>Elbow angle</span><strong id="demo-elbow">124°</strong></div>
       <div class="demo-stat"><span>Ball speed</span><strong><span id="demo-speed">0.0</span><small>m/s</small></strong></div>

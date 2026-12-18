@@ -4,7 +4,7 @@
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const W = 300, H = 360, CYCLE = 5.6, RELEASE = 1.65, ARRIVE = 2.65;
+  const W = 480, H = 360, CYCLE = 5.6, RELEASE = 1.65, ARRIVE = 2.65;
   const mint = '#49f3b5', dull = '#386e5e', panel = '#101e19';
   // Head, far shoulder/elbow/wrist, near shoulder/elbow/wrist,
   // far hip/knee/ankle, near hip/knee/ankle. Art-directed demo poses,
@@ -29,7 +29,8 @@
     const f=smooth(Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))));
     return a[1].map((p,j)=>[mix(p[0],b[1][j][0],f),mix(p[1],b[1][j][1],f)]);
   }
-  const release = [173,44], hoop = [256,116];
+  const release = [173,44], hoop = [388,116], HOOP_SHIFT = hoop[0]-256;
+  const ARC_HEIGHT = 220;
   const BALL_NEAR_RADIUS = 12, BALL_RIM_RADIUS = 5.5;
   function ballRadius(t) {
     // Simulate perspective: the ball recedes toward the hoop, then stays at that depth.
@@ -38,13 +39,13 @@
     return mix(BALL_NEAR_RADIUS,BALL_RIM_RADIUS,u);
   }
   function trajectory(u) {
-    return [mix(release[0],hoop[0],u),mix(release[1],hoop[1],u)-112*u*(1-u)];
+    return [mix(release[0],hoop[0],u),mix(release[1],hoop[1],u)-ARC_HEIGHT*u*(1-u)];
   }
   function ballAt(t,p) {
     if(t<=RELEASE) return {x:p[6][0]+8,y:p[6][1]-12,alpha:1};
     if(t<=ARRIVE){const b=trajectory((t-RELEASE)/(ARRIVE-RELEASE));return{x:b[0],y:b[1],alpha:1};}
-    if(t<3.35){let u=(t-ARRIVE)/.7;return{x:256+5*u,y:116+187*u*u,alpha:1};}
-    if(t<4.2){let u=(t-3.35)/.85;return{x:261+18*u,y:303-68*Math.sin(Math.PI*u),alpha:1-u};}
+    if(t<3.35){let u=(t-ARRIVE)/.7;return{x:hoop[0]+5*u,y:116+187*u*u,alpha:1};}
+    if(t<4.2){let u=(t-3.35)/.85;return{x:hoop[0]+5+18*u,y:303-68*Math.sin(Math.PI*u),alpha:1-u};}
     if(t<4.55)return{x:0,y:0,alpha:0};
     return{x:p[6][0]+8,y:p[6][1]-12,alpha:Math.min(1,(t-4.55)/.4)};
   }
@@ -61,22 +62,24 @@
     const p=poseAt(t);const ball=ballAt(t,p);
     ctx.clearRect(0,0,W,H);
     ctx.lineCap='round';ctx.lineJoin='round';
-    const g=ctx.createRadialGradient(132,170,12,140,180,195);g.addColorStop(0,'#1d352d');g.addColorStop(1,'#0c1814');
+    const g=ctx.createRadialGradient(132,170,12,220,180,310);g.addColorStop(0,'#1d352d');g.addColorStop(1,'#0c1814');
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     // Low-contrast training-space grid and court plane.
     ctx.strokeStyle='#203a30';ctx.lineWidth=.6;
     for(let x=20;x<W;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
     for(let y=20;y<H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
     ctx.fillStyle='#0b1713';ctx.fillRect(0,321,W,39);
-    for(let x=-100;x<430;x+=54)line([150+(x-150)*.48,321],[x,360],'#274239',.8);
-    line([0,321],[300,321],'#45685a',1);
-    for(let y of [332,348])line([0,y],[300,y],'#243f35',.7);
-    // Backboard, hoop and net.
+    for(let x=-240;x<W+240;x+=54)line([W/2+(x-W/2)*.48,321],[x,360],'#274239',.8);
+    line([0,321],[W,321],'#45685a',1);
+    for(let y of [332,348])line([0,y],[W,y],'#243f35',.7);
+    // Backboard, hoop and net, at the far right of the wider court.
+    ctx.save();ctx.translate(HOOP_SHIFT,0);
     line([275,65],[275,116],'#78998d',2);
     line([275,66],[287,66],'#395d50',1);
     ctx.strokeStyle='#75978c';ctx.lineWidth=1.3;ctx.strokeRect(261,80,14,31);
     for(let x=246;x<=266;x+=5)line([x,118],[253+(x-246)*.3,137],'#537568',.8);
     line([249,127],[264,127],'#537568',.8);line([253,137],[259,137],'#537568',.8);
+    ctx.restore();
     // Dotted, simulated flight path.
     ctx.setLineDash([3,5]);ctx.strokeStyle='#6b947f';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(...release);
     for(let i=1;i<=32;i++)ctx.lineTo(...trajectory(i/32));
@@ -113,7 +116,7 @@
       ctx.strokeStyle='#7b4b2e';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();
       ctx.beginPath();ctx.moveTo(-8,0);ctx.quadraticCurveTo(0,-5,8,0);ctx.moveTo(0,-8);ctx.quadraticCurveTo(5,0,0,8);ctx.stroke();ctx.restore();
     }
-    line([244,116],[267,116],'#e4a36c',2.5);
+    line([244+HOOP_SHIFT,116],[267+HOOP_SHIFT,116],'#e4a36c',2.5);
     // Compact technical overlay.
     ctx.font='600 9px system-ui,sans-serif';ctx.fillStyle='#a2c2b3';ctx.fillText('POSE / 13 POINTS',12,15);
     ctx.fillStyle=mint;ctx.fillText('●',12,30);ctx.fillStyle='#a2c2b3';ctx.fillText('TRACKING DEMO',23,30);
@@ -128,7 +131,7 @@
     const a=p[4],b=p[5],c=p[6],u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]];
     const cos=(u[0]*v[0]+u[1]*v[1])/(Math.hypot(...u)*Math.hypot(...v));
     elbow.textContent=Math.round(Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI)+'°';
-    if(t>RELEASE&&t<ARRIVE){const q=(t-RELEASE)/(ARRIVE-RELEASE);const dx=hoop[0]-release[0],dy=hoop[1]-release[1]-112*(1-2*q);speed.textContent=(Math.hypot(dx,dy)*.055).toFixed(1);}
+    if(t>RELEASE&&t<ARRIVE){const q=(t-RELEASE)/(ARRIVE-RELEASE);const dx=hoop[0]-release[0],dy=hoop[1]-release[1]-ARC_HEIGHT*(1-2*q);speed.textContent=(Math.hypot(dx,dy)*.055).toFixed(1);}
     else if(t<RELEASE){speed.textContent=(.4+2.8*Math.sin(Math.PI*t/RELEASE)**2).toFixed(1);}
     else speed.textContent='0.0';
     phase.textContent=t<.85?'Load':t<RELEASE?'Extend':t<ARRIVE?'Release':t<3.5?'Recover':'Reset';
