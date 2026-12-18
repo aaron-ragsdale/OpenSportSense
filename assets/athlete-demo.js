@@ -30,6 +30,13 @@
     return a[1].map((p,j)=>[mix(p[0],b[1][j][0],f),mix(p[1],b[1][j][1],f)]);
   }
   const release = [173,44], hoop = [256,116];
+  const BALL_NEAR_RADIUS = 12, BALL_RIM_RADIUS = 5.5;
+  function ballRadius(t) {
+    // Simulate perspective: the ball recedes toward the hoop, then stays at that depth.
+    if(t<=RELEASE||t>=4.55) return BALL_NEAR_RADIUS;
+    const u=Math.min(1,(t-RELEASE)/(ARRIVE-RELEASE));
+    return mix(BALL_NEAR_RADIUS,BALL_RIM_RADIUS,u);
+  }
   function trajectory(u) {
     return [mix(release[0],hoop[0],u),mix(release[1],hoop[1],u)-112*u*(1-u)];
   }
@@ -99,9 +106,12 @@
     for(const [a,b] of edges)line(p[a],p[b],a===1||a===7||a===2||a===8?dull:mint,1.7);
     for(let i=0;i<p.length;i++){const [x,y]=p[i];dot(x,y,4.25,'#102c24');dot(x,y,2.6,mint);}
     if(ball.alpha>0){ctx.save();ctx.globalAlpha=ball.alpha;
-      dot(ball.x,ball.y,11,'rgba(250,176,104,.13)');dot(ball.x,ball.y,8,'#f5b36f');
-      ctx.strokeStyle='#7b4b2e';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(ball.x,ball.y,8,0,Math.PI*2);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(ball.x-8,ball.y);ctx.quadraticCurveTo(ball.x,ball.y-5,ball.x+8,ball.y);ctx.moveTo(ball.x,ball.y-8);ctx.quadraticCurveTo(ball.x+5,ball.y,ball.x,ball.y+8);ctx.stroke();ctx.restore();
+      // Scale the complete ball (including its seams and glow) about its center.
+      const scale=ballRadius(t)/8;
+      ctx.translate(ball.x,ball.y);ctx.scale(scale,scale);
+      dot(0,0,11,'rgba(250,176,104,.13)');dot(0,0,8,'#f5b36f');
+      ctx.strokeStyle='#7b4b2e';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-8,0);ctx.quadraticCurveTo(0,-5,8,0);ctx.moveTo(0,-8);ctx.quadraticCurveTo(5,0,0,8);ctx.stroke();ctx.restore();
     }
     line([244,116],[267,116],'#e4a36c',2.5);
     // Compact technical overlay.
