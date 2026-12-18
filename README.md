@@ -8,7 +8,7 @@ We make tools that help people measure, understand and improve how they play or 
 
 The website in this repository is static HTML/CSS/JavaScript. Open `index.html` in a browser or serve the repository root. The custom domain is in `CNAME`; product applications remain in their own repositories. A Cloudflare-backed deployment can continue serving this site without a build step.
 
-The product directory has optional client-side filters. Listings distinguish apps, hardware projects and prototypes. Website links are not a unified runtime, and the dedicated hub is not yet implemented in this repository.
+The product directory has optional client-side filters. Listings distinguish apps, hardware projects and prototypes. Website links are not a unified runtime. The `hub/` directory contains the first local storage backend prototype; it is separate from the static website and is not deployed as a Cloudflare API.
 
 ## Deployment options
 
@@ -23,7 +23,7 @@ A local hub is intended to bridge BLE devices to clients without Web Bluetooth, 
 
 ## Data portability (planned)
 
-Develop a shared OpenSportSense SDK, beginning with a storage library and versioned session formats. Keep existing per-app CSV/JSON exports and local storage working. Add local profiles, longitudinal history and portable workspace backup/restore (including settings and projects, with optional recordings). Support validated imports, stable record IDs and duplicate-safe merges, then reuse the same interface for hub storage and explicitly opt-in cloud sync. No central storage or automatic data transfer is required for free browser access. These shared features are not yet implemented across all applications.
+The [OpenSportSense SDK](https://github.com/aaron-ragsdale/OpenSportSense-SDK) provides the first storage library and versioned record/backup formats. The local Hub storage prototype implements that record and backup contract. Keep existing per-app CSV/JSON exports and local storage working. Add local profiles, longitudinal history and portable workspace backup/restore (including settings and projects, with optional recordings). Support validated imports, stable record IDs and duplicate-safe merges, then reuse the same interface for hub storage and explicitly opt-in cloud sync. No central storage or automatic data transfer is required for free browser access. These shared features are not yet implemented across all applications.
 
 ## Proposed integration roadmap
 
@@ -38,4 +38,8 @@ These are design goals, not a claim that the applications have already been inte
 
 ## Source and deployment
 
-This repository contains the public website, not firmware, trained models or the hub service. Preserve the separate app repositories and their existing deployments. Future hub runtime code may live in a separate repository so the marketing website remains lightweight and independently deployable.
+This repository contains the public website and the initial Hub backend under [`hub/`](hub/README.md). Firmware and trained models remain in their separate repositories. The Hub is a Python process run independently on a Raspberry Pi or local computer, not part of the static website runtime. Keep the runtime database and tokens out of Git and the website deployment. The Hub can move to a dedicated repository later if its release and deployment needs diverge from the website.
+
+## Hub storage prototype
+
+See [`hub/README.md`](hub/README.md) for the setup, SQLite storage API, tests and Raspberry Pi first-run instructions. Run `cd hub` before following the setup commands. The prototype is loopback-only and has no live browser SDK adapter, device bridges, or cloud sync yet. Do not use it for real student records or expose it on a school network before the deployment and security work is completed.
