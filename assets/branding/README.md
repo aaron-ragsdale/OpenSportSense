@@ -2,7 +2,7 @@
 
 These four original WebP logo concepts are **provisional**, not final brand guidelines.
 The website currently uses the full wordmark in its header, the O orbit mark in
-the hero and browser favicon, and a mint accent color. All original files are
+the browser favicon, and a mint accent color. All original files are
 preserved byte-for-byte.
 
 | File | Concept |

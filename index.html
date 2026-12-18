@@ -12,10 +12,48 @@ html{scroll-behavior:smooth}header{gap:18px;flex-wrap:wrap}nav{display:flex;gap:
 .visual{overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 50%,#173b2e 0%,#101714 68%);border-color:#304c3e}
 .hero-mark{display:block;width:94%;height:auto;mix-blend-mode:screen}
 @media(max-width:700px){.brand{width:230px;height:46px}header{padding-top:18px;padding-bottom:18px}.visual{max-width:280px}}
+
+/* Animated, illustrative motion analysis vignette. */
+.hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,3vw,42px)}
+.athlete-demo{margin:0;min-width:0;width:100%;background:#111e19;border:1px solid #375347;border-radius:16px;overflow:hidden;box-shadow:0 20px 65px #060f0b66}
+.demo-top,.demo-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px}
+.demo-top{border-bottom:1px solid #2c493c}.demo-title{font-size:.83rem;font-weight:700;white-space:nowrap;color:#edf7ee;display:flex;align-items:center;gap:7px}
+.demo-status{width:7px;height:7px;border-radius:50%;background:#13e8a1;box-shadow:0 0 8px #13e8a188}
+.demo-mode{font-size:.7rem;color:#a7c7b6;border:1px solid #375548;border-radius:4px;padding:3px 6px}
+.demo-layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);min-width:0}
+.demo-scene{min-width:0;aspect-ratio:5/6;background:#0c1814;display:grid;align-items:center}
+.demo-scene canvas{display:block;width:100%;height:auto;aspect-ratio:5/6}
+.demo-metrics{display:flex;flex-direction:column;gap:0;min-width:0;border-left:1px solid #2c493c;padding:8px 10px}
+.demo-stat{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px solid #2c493c;min-width:0}
+.demo-stat>span,.demo-chart>span{font-size:clamp(.59rem,1vw,.72rem);color:#a9c1b4;white-space:nowrap;font-weight:500}
+.demo-stat strong{font-size:clamp(1.15rem,2.5vw,1.85rem);font-weight:650;letter-spacing:-.06em;line-height:1.1;color:#eaf6ee;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo-stat strong small{font-size:.6rem;color:#9ab8a9;letter-spacing:0;margin-left:3px;text-transform:none}
+.demo-phase strong{color:#49f3b5;font-size:clamp(.8rem,1.6vw,1.05rem);letter-spacing:-.01em}
+.demo-chart{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;padding-top:10px}
+.demo-trace{display:flex;align-items:flex-end;gap:2px;height:35px;border-bottom:1px solid #375548;padding-bottom:2px;overflow:hidden}
+.demo-trace i{flex:1;min-width:1px;background:linear-gradient(180deg,#49f3b5,#247b5e);border-radius:2px 2px 0 0}
+.demo-bottom{border-top:1px solid #2c493c;font-size:.66rem;color:#abc0b4}
+.demo-bottom button{border:1px solid #3f6151;background:#16271f;color:#dcece3;font:inherit;padding:5px 10px;border-radius:5px;cursor:pointer;min-width:50px}
+.demo-bottom button:hover{border-color:#49f3b5}.demo-bottom button:focus-visible{outline:2px solid #49f3b5;outline-offset:2px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px}.athlete-demo{max-width:490px;margin:0 auto}.hero h1{max-width:none}}
+@media(max-width:380px){.demo-top,.demo-bottom{padding:8px}.demo-metrics{padding:3px 6px}.demo-stat{padding:5px 0}.demo-chart{padding-top:5px;gap:4px}.demo-trace{height:23px}}
+
 </style></head>
 <body><header><a class="brand" href="./" aria-label="OpenSportSense home"><img src="assets/branding/opensportsense-wordmark.webp" width="1774" height="887" alt="OpenSportSense"></a><nav aria-label="Main navigation"><a href="#platform">Deployment</a><a href="#apps">Explore tools</a><a href="#hub">Local hub</a></nav></header>
 <main>
-<section class="hero"><div><div class="eyebrow">Sports × Technology × Learning</div><h1>Move. Play.<br><em>Learn.</em> Create.</h1><p>We explore how accessible sports technology can help people understand movement, improve how they play and train, discover new ways to learn, and create their own interactive experiences.</p><a class="button" href="#apps">Explore the tools</a></div><div class="visual" aria-hidden="true"><img class="hero-mark" src="assets/branding/oss-orbit-icon.webp" width="1254" height="1254" alt=""></div></section>
+<section class="hero"><div><div class="eyebrow">Sports × Technology × Learning</div><h1>Move. Play.<br><em>Learn.</em> Create.</h1><p>We explore how accessible sports technology can help people understand movement, improve how they play and train, discover new ways to learn, and create their own interactive experiences.</p><a class="button" href="#apps">Explore the tools</a></div><figure class="athlete-demo" aria-label="Illustrative sports motion tracking demonstration">
+  <div class="demo-top"><span class="demo-title"><span class="demo-status"></span> Motion tracking</span><span class="demo-mode">Simulation</span></div>
+  <div class="demo-layout">
+    <div class="demo-scene"><canvas id="athlete-demo" width="300" height="360" role="img" aria-label="Abstract athlete shooting a basketball with tracked joint landmarks and a curved ball trajectory">Abstract athlete shooting a basketball with illustrative motion landmarks.</canvas></div>
+    <div class="demo-metrics">
+      <div class="demo-stat"><span>Elbow angle</span><strong id="demo-elbow">124°</strong></div>
+      <div class="demo-stat"><span>Ball speed</span><strong><span id="demo-speed">0.0</span><small>m/s</small></strong></div>
+      <div class="demo-stat demo-phase"><span>Movement</span><strong id="demo-phase">Load</strong></div>
+      <div class="demo-chart" aria-hidden="true"><span>Motion trace</span><div class="demo-trace"><i style="height:18%"></i><i style="height:22%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:60%"></i><i style="height:76%"></i><i style="height:93%"></i><i style="height:86%"></i><i style="height:72%"></i><i style="height:50%"></i><i style="height:38%"></i><i style="height:24%"></i><i style="height:18%"></i><i style="height:12%"></i></div></div>
+    </div>
+  </div>
+  <figcaption class="demo-bottom"><span>Illustrative data · no camera required</span><button type="button" id="demo-toggle" hidden>Pause</button></figcaption>
+</figure></section>
 <section class="section"><h2>Built to play. Designed to learn.</h2><div class="features"><article class="tile"><h3>Move with purpose.</h3><p>Interactive sports games and movement-based experiences.</p></article><article class="tile"><h3>Create your tools.</h3><p>Open hardware, sensors and programmable sports technologies.</p></article><article class="tile"><h3>Explore your data.</h3><p>Discover connections between movement, computing and learning.</p></article></div></section>
 <section class="section" id="platform">
 <h2>Deploy OpenSportSense in your space.</h2>
@@ -89,4 +127,4 @@ html{scroll-behavior:smooth}header{gap:18px;flex-wrap:wrap}nav{display:flex;gap:
 <p class="note">The hub is a planned integration layer, not a required purchase or a finished product. Offline operation will require locally hosted dependencies, compatible models and appropriate browser/network configuration. Local operation reduces reliance on external services, but still requires access controls, updates and responsible data management.</p></section>
 
 </main><footer><span>OpenSportSense · Open, local-first sports technology</span><a href="https://github.com/aaron-ragsdale/OpenSportSense">GitHub ↗</a></footer>
-<script>(()=>{const group=document.querySelector('.filter');const buttons=[...group.querySelectorAll('button')];const cards=[...document.querySelectorAll('[data-category]')];group.hidden=false;for(const button of buttons){button.addEventListener('click',()=>{const filter=button.dataset.filter;for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));for(const card of cards)card.hidden=filter!=='all'&&card.dataset.category!==filter;});}})();</script></body></html>
+<script>(()=>{const group=document.querySelector('.filter');const buttons=[...group.querySelectorAll('button')];const cards=[...document.querySelectorAll('[data-category]')];group.hidden=false;for(const button of buttons){button.addEventListener('click',()=>{const filter=button.dataset.filter;for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));for(const card of cards)card.hidden=filter!=='all'&&card.dataset.category!==filter;});}})();</script><script src="assets/athlete-demo.js" defer></script></body></html>
