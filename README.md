@@ -12,19 +12,24 @@ The product directory has optional client-side filters. Listings distinguish app
 
 ## Deployment options
 
-| Mode | Typical setup | Where computation happens |
-| --- | --- | --- |
-| Browser only | Laptop/tablet, webcam or local video, compatible browser | Browser/device; internet may be needed for initial app and model loading |
-| Direct hardware | Browser and supported BLE or local Wi-Fi equipment | Microcontroller sensing/event logic and browser visualization |
-| Dedicated hub (planned) | Local Raspberry Pi or mini PC, optional dedicated Wi-Fi router, multiple clients and sensors | Hub coordinates device connections, app hosting and shared sessions; inference can stay on capable clients |
+| Mode | Typical setup | Data and connectivity | Cost model |
+| --- | --- | --- | --- |
+| Browser only | Existing compatible laptop/tablet, webcam or local video | On-device processing and app-specific storage or manual exports where supported. No unified database or automatic cross-device synchronization. | Free public app access; optional equipment purchased separately. |
+| Direct hardware (browser option) | Browser and supported BLE or local Wi-Fi equipment | Microcontroller sensing/event logic and browser visualization; no separate hub required for supported devices. | Free public app access; sensors and hardware purchased separately if needed. |
+| Mobile local hub (planned) | Existing compatible computer, Raspberry Pi or mini PC, optional dedicated router, multiple clients and sensors | Shared local sessions, device bridging, locally hosted applications and models for supported offline activities. | Equipment and optional setup/support costs; no mandatory cloud subscription planned. |
+| Optional cloud storage (planned add-on) | Browser or hub with opt-in cloud account | Hosted backup, cross-device synchronization and authorized remote access; internet required for sync. | Optional recurring service costs depending on storage and transfer usage. Pricing not set. |
 
 A local hub is intended to bridge BLE devices to clients without Web Bluetooth, provide a shared local network, and reduce reliance on cloud services. An offline deployment needs preinstalled app dependencies, compatible model files, local HTTPS where browser permissions require a secure context, and validation with no internet connection. Local storage does not eliminate the need for authentication, network isolation, updates, consent or retention controls.
+
+## Data portability (planned)
+
+Develop a shared OpenSportSense SDK, beginning with a storage library and versioned session formats. Keep existing per-app CSV/JSON exports and local storage working. Add local profiles, longitudinal history and portable workspace backup/restore (including settings and projects, with optional recordings). Support validated imports, stable record IDs and duplicate-safe merges, then reuse the same interface for hub storage and explicitly opt-in cloud sync. No central storage or automatic data transfer is required for free browser access. These shared features are not yet implemented across all applications.
 
 ## Proposed integration roadmap
 
 1. Keep individual applications independently usable and maintain their repository links in this catalog.
 2. Introduce a shared, versioned app manifest for supported modes, hardware requirements, browser capabilities, model dependencies, data fields and offline readiness.
-3. Standardize transport adapters for direct browser BLE, local Wi-Fi and a hub relay. Keep game/analysis logic independent of transport.
+3. Establish the storage SDK and validate backup, restore and migration with ReactionTimeCV. Standardize transport adapters for direct browser BLE, local Wi-Fi and a hub relay. Keep game/analysis logic independent of transport.
 4. Prototype a dedicated hub service for device registry, connection management, local app hosting and session export. Start with GameBall Studio, ReactionTimeCV and MotionCaptureHub.
 5. Validate mixed classroom setups (Chromebook, iPad, laptop, and multiple physical sensors), secure local delivery, reconnect behavior, concurrency, performance and offline readiness before advertising fully supported deployments.
 6. Package the hub for supported host architectures; make cloud services optional.
