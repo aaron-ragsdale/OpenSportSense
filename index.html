@@ -38,18 +38,46 @@ p{color:var(--muted);line-height:1.7;max-width:68ch;font-size:1.08rem}
 .label{font-size:.78rem;color:var(--accent);font-weight:750;letter-spacing:.035em}
 .text-link,.catalog .actions a{color:var(--accent);font-weight:700;text-decoration:none}
 .deployment-subtitle{font-size:clamp(1.2rem,2.2vw,1.65rem);color:var(--accent);letter-spacing:.005em;margin:0 0 18px}
-.plan{gap:15px}
-.plan .plan-price{font-size:clamp(1.8rem,2.5vw,2.35rem);line-height:1.12;font-weight:760;letter-spacing:-.015em;color:var(--ink)}
-.plan .plan-price span{display:block;font-size:.88rem;line-height:1.5;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:8px}
-.plan .label{letter-spacing:.06em;text-transform:uppercase}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:.95rem;line-height:1.6;color:var(--muted)}
+#platform>p{margin-bottom:30px}
+.deployment-options{align-items:stretch}
+.deployment-options:has(.plan details[open]){align-items:start}
+.plan{gap:18px;padding:clamp(24px,2.25vw,36px)}
+.plan-heading{display:grid;gap:14px}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan-icon{width:64px;height:64px;display:grid;place-items:center;border:1px solid #d3e5db;background:#e8f5ee;color:var(--accent);border-radius:14px;flex:0 0 auto}
+.plan-icon svg{width:42px;height:42px;display:block}
+.plan-status{font-size:.79rem;font-weight:700;color:var(--muted);text-align:right}
+.plan-status.available{color:var(--accent)}
+.plan h3{font-size:clamp(1.55rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.015em}
+.plan .plan-summary{font-size:1.04rem;line-height:1.6}
+.plan .plan-price{border-top:1px solid var(--border);padding-top:16px;display:grid;gap:4px;color:var(--ink)}
+.plan-price .price-label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.plan-price strong{font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:750;line-height:1.25;letter-spacing:-.01em}
+.plan-price .price-note{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.plan-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.plan .text-link{margin:0;padding:0;font-size:.94rem}
+.plan details{border-top:1px solid var(--border);padding-top:12px;margin-top:auto}
+.plan details summary,.deployment-details>summary{list-style:none;cursor:pointer;font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plan details summary::-webkit-details-marker,.deployment-details>summary::-webkit-details-marker{display:none}
+.plan details summary::after,.deployment-details>summary::after{content:"+";font-size:1.3rem;line-height:1;font-weight:600;flex-shrink:0}
+.plan details[open] summary::after,.deployment-details[open]>summary::after{content:"−"}
+.plan details .when-open,.plan details[open] .when-closed{display:none}
+.plan details[open] .when-open{display:inline}
+.plan details summary:hover,.deployment-details>summary:hover{text-decoration:underline}
+.plan details summary:focus-visible,.deployment-details>summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:3px}
+.plan .detail-body{padding-top:14px;display:grid;gap:12px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:.93rem;line-height:1.6;color:var(--muted)}
 .plan li{position:relative;padding-left:20px}
 .plan li::before{content:"+";position:absolute;left:0;color:var(--accent);font-weight:750}
 .plan .tradeoffs li::before{content:"−";color:var(--muted)}
-.plan .list-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750;margin-top:8px}
-.plan .cost{border-top:1px solid var(--border);padding-top:16px;margin-top:auto;font-size:.92rem;color:var(--muted);line-height:1.6}
-.plan .cost strong{display:block;color:var(--ink);margin-bottom:6px}
-.plan .text-link{margin-top:0}
+.plan .list-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750;margin-top:5px}
+.plan .cost{border-top:1px solid var(--border);padding-top:12px;font-size:.9rem;color:var(--muted);line-height:1.6}
+.plan .cost strong{display:block;color:var(--ink);margin-bottom:5px}
+.deployment-details{margin-top:24px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+.deployment-details>summary{padding:18px 24px;color:var(--ink);font-size:1.05rem}
+.deployment-details[open]>summary{border-bottom:1px solid var(--border)}
+.deployment-details .comparison{margin:0;border:0;border-radius:0}
+@media(min-width:1001px){.plan .plan-summary{min-height:5em}.plan .plan-price{min-height:100px}}
 .comparison{margin:32px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .comparison table{width:100%;border-collapse:collapse;min-width:640px;font-size:.96rem;line-height:1.6;text-align:left}
 .comparison caption{text-align:left;padding:20px 24px;font-size:1.2rem;font-weight:750;background:var(--surface)}
@@ -62,6 +90,7 @@ p{color:var(--muted);line-height:1.7;max-width:68ch;font-size:1.08rem}
 .data-options h3{margin:0 0 12px;font-size:1.45rem;letter-spacing:.005em}
 .data-options p{font-size:1rem;margin:0;max-width:98ch}
 .data-options p+p{margin-top:14px}
+.data-more{margin-top:16px}.data-more summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.94rem}.data-more p{margin-top:12px}.data-more summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .filter{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
 .filter button{appearance:none;font:inherit;font-size:.92rem;font-weight:650;background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:11px 17px;border-radius:7px;cursor:pointer}
 .filter button:hover{border-color:var(--accent)}
@@ -134,47 +163,53 @@ a:focus-visible,.filter button:focus-visible,.comparison:focus-visible{outline:3
 <section class="section" id="platform">
 <h2>Deploy OpenSportSense in your space.</h2>
 <h3 class="deployment-subtitle">One ecosystem. Your choice of setup.</h3>
-<p>Start with the equipment you already own. Use our public browser tools for free, connect your own sensors, or expand to a portable local hub. Add cloud storage only if you need it.</p>
-<p>Sports technology you can own, operate locally and expand over time, without a mandatory subscription.</p>
+<p>Start with the device you already own, connect a whole space with a local hub, or add optional cloud storage when you need it.</p>
 <div class="deployment-options">
 <article class="tile plan">
-<span class="label">Browser only · Available now</span>
-<h3>Use your own device.</h3>
-<div class="plan-price">Free<span>No required purchase or subscription for public browser apps</span></div>
-<p>Open a compatible app on your existing laptop, Chromebook or tablet. For camera-based activities, your device handles the analysis.</p>
-<div class="list-label">Advantages</div>
+  <div class="plan-heading">
+    <div class="plan-top"><span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="8" width="38" height="29" rx="4"/><path d="M5 16h38M11 12h1m4 0h1m4 0h1M17 42h14m-7-5v5"/><path d="m19 26 3 3 7-7"/></svg></span><span class="plan-status available">Available now</span></div>
+    <h3>Browser only</h3>
+  </div>
+  <p class="plan-summary">Open our apps on your laptop, Chromebook or tablet. Your device runs the analysis, with no dedicated server required.</p>
+  <div class="plan-price"><span class="price-label">Cost</span><strong>Free</strong><span class="price-note">Public browser apps. No subscription or required purchase.</span></div>
+  
+  <details><summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary><div class="detail-body"><div class="list-label">Advantages</div>
 <ul><li>No dedicated server or installation.</li><li>No required cloud account or upload of performance data for supported local apps.</li><li>Export individual results where supported.</li><li>Connect compatible equipment directly when needed.</li></ul>
 <div class="list-label">Tradeoffs</div>
 <ul class="tradeoffs"><li>No central storage or automatic cross-device data transfer.</li><li>Some projects save locally in the browser; clearing browser data can remove saved history.</li><li>Device capability and browser compatibility vary; internet may be needed to load apps and models.</li></ul>
-<div class="cost"><strong>What could cost extra?</strong>Optional cameras, sensors, computers or other equipment you do not already own. App access itself is free.</div>
-<a class="text-link" href="#apps">Explore free tools ↓</a>
+<div class="cost"><strong>What could cost extra?</strong>Optional cameras, sensors, computers or other equipment you do not already own. App access itself is free.</div><div class="plan-actions"><a class="text-link" href="#apps">Explore free tools ↓</a></div></div></details>
 </article>
 <article class="tile plan">
-<span class="label">Mobile local hub · In development</span>
-<h3>Connect a whole space.</h3>
-<div class="plan-price">One-time setup<span>Use compatible existing equipment or purchase a configured kit</span></div>
-<p>A portable hub on a compatible laptop, Raspberry Pi or mini PC, with a local network, brings multiple applications, sensors and displays together.</p>
-<div class="list-label">Advantages</div>
+  <div class="plan-heading">
+    <div class="plan-top"><span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="15" y="15" width="18" height="18" rx="4"/><path d="M20 24h8m-4-4v8M24 15V8m0 25v7M15 24H8m25 0h7"/><circle cx="24" cy="5" r="3"/><circle cx="24" cy="43" r="3"/><circle cx="5" cy="24" r="3"/><circle cx="43" cy="24" r="3"/></svg></span><span class="plan-status">In development</span></div>
+    <h3>Mobile local hub</h3>
+  </div>
+  <p class="plan-summary">Connect sensors, apps and displays through a portable local hub with shared on-site storage and supported offline use.</p>
+  <div class="plan-price"><span class="price-label">Cost</span><strong>One-time equipment &amp; setup</strong><span class="price-note">Use compatible hardware or purchase a configured kit.</span></div>
+  
+  <details><summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary><div class="detail-body"><div class="list-label">Advantages</div>
 <ul><li>Designed for classrooms, gyms and mobile training stations.</li><li>Bridge supported Bluetooth sensors to clients without Web Bluetooth.</li><li>Shared local session history and exports.</li><li>Supported offline activities with preinstalled apps and models.</li></ul>
 <div class="list-label">Tradeoffs</div>
 <ul class="tradeoffs"><li>Requires initial setup, local networking and ongoing maintenance.</li><li>Storage capacity and sensor connections depend on hardware.</li><li>Remote access and automatic off-site backups are not included by default.</li></ul>
-<div class="cost"><strong>What could cost extra?</strong>Hub computer, router, storage, sports equipment, optional installation, support and replacement parts. No mandatory cloud subscription is planned.</div>
-<a class="text-link" href="#hub">Explore the local hub ↓</a>
+<div class="cost"><strong>What could cost extra?</strong>Hub computer, router, storage, sports equipment, optional installation, support and replacement parts. No mandatory cloud subscription is planned.</div><div class="plan-actions"><a class="text-link" href="#hub">Explore the local hub ↓</a></div></div></details>
 </article>
 <article class="tile plan">
-<span class="label">Optional cloud storage · Planned</span>
-<h3>Access data across locations.</h3>
-<div class="plan-price">Optional recurring cost<span>Pricing and storage allowances not yet set</span></div>
-<p>Add cloud synchronization to a browser or hub setup when you want to access a shared performance history from different devices and locations.</p>
-<div class="list-label">Advantages</div>
+  <div class="plan-heading">
+    <div class="plan-top"><span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 30a8 8 0 1 1 2-16 12 12 0 0 1 22 4 6 6 0 1 1 1 12"/><path d="M14 35h20m-5-5 5 5-5 5M34 44H14m5-5-5 5 5 5" transform="translate(0 -3)"/></svg></span><span class="plan-status">Planned</span></div>
+    <h3>Cloud add-on</h3>
+  </div>
+  <p class="plan-summary">Add optional cloud sync to either setup for shared performance history, backups and access across devices or locations.</p>
+  <div class="plan-price"><span class="price-label">Cost</span><strong>Optional recurring fee</strong><span class="price-note">Pricing and storage allowances to be determined.</span></div>
+  
+  <details><summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary><div class="detail-body"><div class="list-label">Advantages</div>
 <ul><li>Cross-device access and synchronization.</li><li>Off-site backup and easier recovery.</li><li>Potential multi-location reporting for authorized users.</li><li>Local-first activities remain the foundation.</li></ul>
 <div class="list-label">Tradeoffs</div>
 <ul class="tradeoffs"><li>Internet access is needed for synchronization and remote access.</li><li>Cloud services introduce additional privacy and account-management considerations.</li><li>Storage and transfer costs increase with usage, especially for video.</li></ul>
-<div class="cost"><strong>What could cost extra?</strong>Hosted storage, data transfer, managed backups and optional services. Any physical equipment or hub setup costs remain separate.</div>
+<div class="cost"><strong>What could cost extra?</strong>Hosted storage, data transfer, managed backups and optional services. Any physical equipment or hub setup costs remain separate.</div></div></details>
 </article>
 </div>
-<div class="comparison" role="region" aria-label="Deployment comparison" tabindex="0"><table>
-<caption>Compare deployment options</caption>
+<details class="deployment-details"><summary>Compare all three setups</summary><div class="comparison" role="region" aria-label="Deployment comparison" tabindex="0"><table>
+<caption class="table-caption">Capability comparison</caption>
 <thead><tr><th scope="col">Capability</th><th scope="col">Browser only</th><th scope="col">Mobile hub (planned)</th><th scope="col">Cloud add-on (planned)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Required setup</th><td>Compatible device and browser</td><td>Configured local computer and network</td><td>Browser or hub plus cloud account</td></tr>
@@ -182,8 +217,8 @@ a:focus-visible,.filter button:focus-visible,.comparison:focus-visible{outline:3
 <tr><th scope="row">Move data between devices</th><td>Manual exports; full backup and restore planned</td><td>Shared on the local network; portable backups planned</td><td>Automatic synchronization planned</td></tr>
 <tr><th scope="row">Internet-free operation</th><td>Depends on app and cached dependencies</td><td>Supported apps with local assets installed</td><td>Local activity can continue where supported; sync needs internet</td></tr>
 <tr><th scope="row">Cost model</th><td>Free public app access</td><td>Equipment and optional setup or support</td><td>Optional service fees; pricing TBD</td></tr>
-</tbody></table></div>
-<div class="data-options"><h3>Your data, your choice.</h3><p>Browser-only does not have to mean losing your results. Existing apps offer local storage or individual exports where supported. We are developing a shared data system so you can save your performance history, settings and projects locally, export a portable workspace, and restore it on another device or transfer it to a hub. Raw recordings and video would be optional to save or include in backups.</p><p>No automatic cloud transfer is required for the local-first deployment model. Unified profiles, workspace backup, hub storage and cloud synchronization are planned capabilities, not currently available across every app.</p></div>
+</tbody></table></div></details>
+<div class="data-options"><h3>Your data, your choice.</h3><p>Keep results on your device where supported, or expand to shared local and optional cloud storage. Unified workspace backups, restore and synchronization are in development.</p><details class="data-more"><summary>More about data and backups</summary><p>Some browser tools already support local history or individual exports. Our planned shared data system would let you back up performance history, settings and projects to a portable workspace, restore it on another device, or transfer it to a hub. Raw recordings and video would be optional to save or include in backups. No automatic cloud transfer is required for local-first deployment. These capabilities are not yet available across every app.</p></details></div>
 </section>
 <section class="section" id="apps"><h2>Explore the tools.</h2><p>Choose an application or explore the hardware behind it. Each project has its own development status, device requirements and setup instructions.</p>
 <div class="filter" aria-label="Filter tools" hidden><button type="button" data-filter="all" aria-pressed="true">All tools</button><button type="button" data-filter="camera" aria-pressed="false">Computer vision</button><button type="button" data-filter="hardware" aria-pressed="false">Connected hardware</button><button type="button" data-filter="learn" aria-pressed="false">Learning &amp; development</button></div>
