@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore how OpenSportSense is designing local movement analysis for everyday phones, laptops and browsers."><meta name="theme-color" content="#f2f4f3"><link rel="icon" type="image/webp" href="assets/branding/oss-orbit-icon.webp"><title>Intelligence Engine | OpenSportSense</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligence Engine | OpenSportSense</title>
+<link rel="icon" href="assets/branding/oss-orbit-icon.webp">
+<style>
 @font-face{font-family:Jost;src:url('assets/fonts/jost-bold.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
 :root {
   color-scheme: light;
@@ -41,7 +44,17 @@ h2{font-size:clamp(2rem,3.3vw,3.2rem);margin:12px 0 22px}
 .details p+p{margin-top:18px}
 footer{border-top:1px solid var(--border);color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px}
 @media(max-width:900px){section{grid-template-columns:1fr;gap:30px}nav{font-size:.9rem;gap:12px 20px}button{font-size:.86rem;padding:9px 11px}header{gap:12px}}
-</style></head><body><header><a class="brand" href="./" aria-label="OpenSportSense home"><img src="assets/branding/opensportsense-wordmark.webp" width="1774" height="887" alt="OpenSportSense"></a><nav aria-label="Main navigation"><a href="./#platform">Deployment</a><a href="./#apps">Explore tools</a><a href="./#hub">Local hub</a><a aria-current="page" href="intelligence.html">Intelligence Engine</a></nav></header>
+</style>
+<link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
+<body><header><a class="brand" href="./" aria-label="OpenSportSense home"><img src="assets/branding/opensportsense-wordmark.webp" width="1774" height="887" alt="OpenSportSense"></a><button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+<nav id="navigation" aria-label="Main navigation"><a href="play.html">Play</a>
+<a href="explore.html">Explore</a>
+<a href="educators.html">Educators</a>
+<a href="developers.html">Developers</a>
+<a href="intelligence.html" aria-current="page">Technology</a>
+<a href="deploy.html">Deploy</a>
+<a href="about.html">About</a>
+</nav></header>
 <main>
 <section><div><div class="eyebrow">OSS Intelligence Engine · In development</div>
 <h1>Advanced sports intelligence shouldn’t require <em>advanced hardware.</em></h1>
@@ -52,10 +65,18 @@ footer{border-top:1px solid var(--border);color:var(--muted);display:flex;justif
 <div class="step"><b>During play</b><h3>Count each bounce</h3><p>Use the time between bounces to show your current pace while you keep dribbling.</p></div>
 <div class="step"><b>After the movement</b><h3>Identify the move</h3><p>Look at the ball path and hand positions around each bounce to distinguish a crossover from a same-hand dribble.</p></div>
 <div class="step"><b>After the session</b><h3>Compare both hands</h3><p>See how your pace and consistency changed when you switched hands.</p></div></div></article></section>
-<section class="details"><div><div class="eyebrow">Local processing</div><h2>What stays on your device?</h2><p>Our design keeps a short window of recent video in memory. For longer analysis, the engine can save compact measurements like joint positions, ball coordinates and timestamps. That lets it revisit a movement without keeping every frame in memory.</p><a href="./#platform">Explore setup options →</a></div>
-<div><div class="eyebrow">Open movement library</div><h2>Define what a movement means in your sport.</h2><p>A basketball coach could define a defensive slide as moving sideways with bent knees and feet that stay apart. A developer could use that definition to control a game or count repetitions in a drill.</p><p>We’re exploring how accurately a browser can recognize those movements while keeping games responsive on lower-powered devices.</p></div></section></main><footer><span>OpenSportSense · Open, local-first sports technology</span><a href="https://github.com/aaron-ragsdale/OpenSportSense">GitHub ↗</a></footer>
+<section class="details"><div><div class="eyebrow">Local processing</div><h2>What stays on your device?</h2><p>Our design keeps a short window of recent video in memory. For longer analysis, the engine can save compact measurements like joint positions, ball coordinates and timestamps. That lets it revisit a movement without keeping every frame in memory.</p><a href="deploy.html">Explore setup options →</a></div>
+<div><div class="eyebrow">Open movement library</div><h2>Define what a movement means in your sport.</h2><p>A basketball coach could define a defensive slide as moving sideways with bent knees and feet that stay apart. A developer could use that definition to control a game or count repetitions in a drill.</p><p>We’re exploring how accurately a browser can recognize those movements while keeping games responsive on lower-powered devices.</p></div></section></main>
+<footer><a href="./">OpenSportSense</a><div class="links"><a href="play.html">Play</a>
+<a href="explore.html">Explore</a>
+<a href="educators.html">Educators</a>
+<a href="developers.html">Developers</a>
+<a href="intelligence.html" aria-current="page">Technology</a>
+<a href="deploy.html">Deploy</a>
+<a href="about.html">About</a>
+<a href="https://github.com/aaron-ragsdale/OpenSportSense">GitHub ↗</a></div></footer>
 <script>
-const buttons = [...document.querySelectorAll('button')];
+const buttons = [...document.querySelectorAll('.tabs button')];
 const fields = [...document.querySelectorAll('.step h3,.step p')];
 const examples = [
   fields.map(field => field.textContent),

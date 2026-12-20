@@ -1,0 +1,56 @@
+html{scroll-padding-top:106px}
+header{position:sticky;top:0;z-index:10;background:var(--page);padding-block:14px}
+header nav{gap:clamp(14px,1.7vw,26px)}
+nav [aria-current],.links a:hover{color:var(--accent)}
+.links,.bar,#filters{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.bar{justify-content:space-between;margin-bottom:22px}
+.bar h2{margin:0}
+footer .links{font-size:.91rem}
+#menu,.bar button,#filters button,.lesson button{font:inherit;font-weight:650;padding:10px 16px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--ink);cursor:pointer}
+#menu{display:none}
+main{padding-bottom:42px}
+.intro{padding:clamp(42px,6vw,90px) 0 34px}
+.intro h1,#platform h1{font-size:clamp(2.5rem,5.5vw,5.8rem);margin:14px 0 22px;max-width:21ch}
+.path{color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+.path:hover,.bar button:hover{transform:translateY(-4px);border-color:var(--accent)}
+.tile h3{overflow-wrap:anywhere}
+.catalog[data-list=featured]{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:18px;margin-bottom:18px;scrollbar-width:thin}
+[data-list=featured] .tile{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
+.spotlight{background:#102b22;color:white;display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:clamp(28px,5vw,72px);border-radius:18px;margin-bottom:44px}
+.spotlight .eyebrow{color:var(--mint)}
+.signal p{color:#dcebe4;margin-bottom:0}
+.pulse{display:flex;align-items:center;gap:1%;height:120px}
+.pulse i{flex:1;background:var(--mint);border-radius:8px;animation:wave 2.8s ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleY(.32);opacity:.5}}
+#filters{gap:10px;position:sticky;top:81px;background:var(--page);padding:12px 0;z-index:2}
+#filters input,#filters select{min-width:0;flex:1;padding:13px 10px;color:var(--ink);background:white;font:inherit;border:1px solid var(--border);border-radius:8px}
+#filters input{flex:2}
+.lesson{display:grid;grid-template-columns:1fr 1.6fr;gap:6%;align-items:start}
+.lesson aside{padding:26px;background:white;border-radius:16px}
+.lesson h2,.lesson h3{margin-top:0}
+.lesson button{margin-top:10px}
+.lesson p{margin:12px 0 25px}
+@media(max-width:1100px){
+#menu{display:block}
+header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--page);padding:14px 5vw 28px;border-bottom:1px solid var(--border);max-height:70vh;overflow:auto}
+header nav.open{display:grid;gap:0}
+header nav a{padding:11px}
+#filters{position:static;display:grid;grid-template-columns:1fr 1fr}
+#filters input{grid-column:1/-1}
+[data-list=featured] .tile{flex-basis:calc((100% - 20px)/2)}
+}
+@media(max-width:850px){
+.spotlight,.lesson{grid-template-columns:1fr;gap:32px}
+header .brand{width:min(54vw,230px)}
+header{gap:8px}
+}
+@media(max-width:620px){
+[data-list=featured] .tile{flex-basis:90%}
+.spotlight h2{font-size:clamp(1.55rem,7vw,2rem)}
+#filters select{font-size:.9rem}
+.bar .links{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,footer,.lesson button,.lesson .button{display:none}.lesson{display:block}.intro{padding:0}.intro h1{font-size:24pt}.lesson aside{padding:0}.lesson p,.intro p{font-size:11pt;margin:6px 0 12px}body{background:white}}
+.bar button:disabled{opacity:.38;cursor:default}
+header nav a{white-space:nowrap}.tile{overflow-wrap:anywhere}#hub{scroll-margin-top:20px}@media(max-width:1200px) and (min-width:1101px){header .brand{width:212px}header nav{gap:14px;font-size:.9rem}}
