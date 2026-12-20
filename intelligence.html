@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore how OpenSportSense is designing local movement analysis for everyday phones, laptops and browsers."><meta name="theme-color" content="#f2f4f3"><link rel="icon" type="image/webp" href="assets/branding/oss-orbit-icon.webp"><title>Intelligence Engine | OpenSportSense</title><style>
+@font-face{font-family:Jost;src:url('assets/fonts/jost-bold.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
+:root {
+  color-scheme: light;
+  --page:#f2f4f3; --surface:#ffffff; --ink:#14221d; --muted:#4d5c55;
+  --accent:#087650; --mint:#13e8a1; --border:#d7dfda; --soft:#e8eeea;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,sans-serif;letter-spacing:.012em}
+main,header,footer{width:100%;max-width:1560px;margin-inline:auto;padding-inline:clamp(20px,4vw,64px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--border)}
+.brand{display:block;position:relative;width:clamp(220px,23vw,285px);height:52px;overflow:hidden;flex-shrink:0}
+.brand img{position:absolute;display:block;width:100%;height:auto;top:50%;left:0;transform:translateY(-50%);filter:invert(1) hue-rotate(180deg) contrast(1.25);mix-blend-mode:multiply}
+header a,footer a{color:inherit;text-decoration:none}
+nav{display:flex;gap:clamp(16px,2.5vw,36px);flex-wrap:wrap;font-size:.96rem;font-weight:600}
+nav a:hover,footer a:hover,.text-link:hover{color:var(--accent);text-decoration:underline}
+.eyebrow{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:750}
+
+h1,h2{font-family:Jost,system-ui,sans-serif;line-height:1.06;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(2.55rem,4.65vw,4.7rem);margin:20px 0}
+em{font-style:normal;color:var(--accent)}
+p{color:var(--muted);line-height:1.6;font-size:1.08rem;margin:0}
+nav [aria-current]{color:var(--accent)}
+section{padding:clamp(44px,6vw,88px) 0;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+article{background:#112a22;color:white;border-radius:22px;padding:clamp(20px,3vw,44px)}
+article p{color:#d1e4dc;font-size:1rem}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend{color:#b2cfc1;font-size:.85rem;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{cursor:pointer;border:1px solid #59756b;background:transparent;color:white;font:600 .95rem system-ui;padding:10px 16px;border-radius:30px}
+button[aria-pressed=true]{background:var(--mint);color:#10241a;border-color:transparent}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+.step{margin-top:24px;border-top:1px solid #375449;padding-top:18px}
+.step b{color:var(--mint);font-size:.85rem}
+h3{margin:6px 0;font-size:1.35rem}
+.details{border-top:1px solid var(--border);align-items:start}
+h2{font-size:clamp(2rem,3.3vw,3.2rem);margin:12px 0 22px}
+.details a{display:inline-block;margin-top:22px;color:var(--accent);font-weight:700}
+.details p+p{margin-top:18px}
+footer{border-top:1px solid var(--border);color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px}
+@media(max-width:900px){section{grid-template-columns:1fr;gap:30px}nav{font-size:.9rem;gap:12px 20px}button{font-size:.86rem;padding:9px 11px}header{gap:12px}}
+</style></head><body><header><a class="brand" href="./" aria-label="OpenSportSense home"><img src="assets/branding/opensportsense-wordmark.webp" width="1774" height="887" alt="OpenSportSense"></a><nav aria-label="Main navigation"><a href="./#platform">Deployment</a><a href="./#apps">Explore tools</a><a href="./#hub">Local hub</a><a aria-current="page" href="intelligence.html">Intelligence Engine</a></nav></header>
+<main>
+<section><div><div class="eyebrow">OSS Intelligence Engine · In development</div>
+<h1>Advanced sports intelligence shouldn’t require <em>advanced hardware.</em></h1>
+<p>We’re building a way to analyze movement on the phones and laptops people already have. The goal is to give athletes feedback as they play, even in a gym without internet access.</p></div>
+<article><fieldset><legend>Choose a movement to explore the concept</legend><div class="tabs">
+<button aria-pressed="true">Dribbling</button><button aria-pressed="false">Shooting</button><button aria-pressed="false">Tennis</button></div></fieldset>
+<div aria-live="polite" aria-atomic="true">
+<div class="step"><b>During play</b><h3>Count each bounce</h3><p>Use the time between bounces to show your current pace while you keep dribbling.</p></div>
+<div class="step"><b>After the movement</b><h3>Identify the move</h3><p>Look at the ball path and hand positions around each bounce to distinguish a crossover from a same-hand dribble.</p></div>
+<div class="step"><b>After the session</b><h3>Compare both hands</h3><p>See how your pace and consistency changed when you switched hands.</p></div></div></article></section>
+<section class="details"><div><div class="eyebrow">Local processing</div><h2>What stays on your device?</h2><p>Our design keeps a short window of recent video in memory. For longer analysis, the engine can save compact measurements like joint positions, ball coordinates and timestamps. That lets it revisit a movement without keeping every frame in memory.</p><a href="./#platform">Explore setup options →</a></div>
+<div><div class="eyebrow">Open movement library</div><h2>Define what a movement means in your sport.</h2><p>A basketball coach could define a defensive slide as moving sideways with bent knees and feet that stay apart. A developer could use that definition to control a game or count repetitions in a drill.</p><p>We’re exploring how accurately a browser can recognize those movements while keeping games responsive on lower-powered devices.</p></div></section></main><footer><span>OpenSportSense · Open, local-first sports technology</span><a href="https://github.com/aaron-ragsdale/OpenSportSense">GitHub ↗</a></footer>
+<script>
+const buttons = [...document.querySelectorAll('button')];
+const fields = [...document.querySelectorAll('.step h3,.step p')];
+const examples = [
+  fields.map(field => field.textContent),
+  ['Recognize the release','Use arm extension and wrist motion to signal a shot in a virtual shooting game.',
+  'Review the follow-through','Compare elbow and wrist positions just before and after the release.',
+  'Check repeatability','See how your release position varied across attempts from the same spot.'],
+  ['Track the rally','Update the rally count when the engine detects racket contact.',
+  'Distinguish forehands from backhands','Review the swing around contact using your hitting hand and body position.',
+  'Map shot placement','On a calibrated court, compare where your forehands and backhands landed.']
+];
+buttons.forEach((button,index) => button.addEventListener('click', () => {
+  buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  fields.forEach((field,i) => field.textContent = examples[index][i]);
+}));
+</script></body></html>
