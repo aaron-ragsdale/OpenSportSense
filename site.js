@@ -5,6 +5,11 @@ function expand(open) {
   navigation.classList.toggle('open',open);
   menu.textContent = open ? 'Close' : 'Menu';
 }
+const compactNav = matchMedia('(max-width: 1100px)');
+compactNav.addEventListener('change', () => expand(false));
+document.querySelector('header').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) expand(false);
+});
 menu.onclick = () => expand(!navigation.classList.contains('open'));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('open')) {

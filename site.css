@@ -54,3 +54,24 @@ header{gap:8px}
 @media print{header,footer,.lesson button,.lesson .button{display:none}.lesson{display:block}.intro{padding:0}.intro h1{font-size:24pt}.lesson aside{padding:0}.lesson p,.intro p{font-size:11pt;margin:6px 0 12px}body{background:white}}
 .bar button:disabled{opacity:.38;cursor:default}
 header nav a{white-space:nowrap}.tile{overflow-wrap:anywhere}#hub{scroll-margin-top:20px}@media(max-width:1200px) and (min-width:1101px){header .brand{width:212px}header nav{gap:14px;font-size:.9rem}}
+
+/* Keep Home reachable even when the navigation collapses. */
+header{background:#fff;box-shadow:0 3px 16px #14221d08;gap:6px;flex-wrap:nowrap}
+header .brand{margin-right:auto;width:clamp(198px,20vw,268px)}
+header nav{gap:4px;flex-wrap:nowrap;font-size:.94rem}
+header .home-link,header nav a{display:flex;align-items:center;min-height:44px;padding:0 clamp(9px,.88vw,16px);font-weight:650;font-size:.94rem;border-radius:10px;transition:background .16s,color .16s}
+header :is(.home-link,nav a):hover{background:#ebf6ef;color:#076143;text-decoration:none}
+header a[aria-current="page"]{color:#fff;background:#10583e}
+header :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:1100px){
+ header .brand{width:min(45vw,226px)}
+ header nav{background:white;padding:10px 4vw 18px;box-shadow:0 12px 18px #14221d0c}
+ header nav.open{gap:4px}
+ #menu{background:var(--ink);color:white;min-height:44px;padding:8px 14px;border-radius:10px;font-size:.94rem}
+ #menu[aria-expanded=true]{background:var(--soft);color:var(--ink)}
+ header .home-link{padding:0 12px}
+}
+@media(max-width:420px){
+ header .brand{width:calc(100% - 144px)}
+ header .home-link,#menu{padding-inline:9px;font-size:.88rem}
+}
