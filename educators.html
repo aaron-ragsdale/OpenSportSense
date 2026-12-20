@@ -3,7 +3,26 @@
 <title>Educators | OpenSportSense</title>
 <link rel="icon" href="assets/branding/oss-orbit-icon.png">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
+<link rel="stylesheet" href="site.css"><script src="site.js" defer></script><style>
+#filters label{display:grid;gap:6px;min-width:0;font-weight:650;font-size:.9rem}
+#filters{display:grid;grid-template-columns:2fr repeat(4,1fr) auto;align-items:end;position:static}
+#filters :is(input,select,button){width:100%;height:48px;font-weight:450;color:var(--ink)}
+#filters button{font-weight:650}
+#filters input{grid-column:auto}
+#count{font-size:.95rem}
+#lessons details{background:white;border:1px solid var(--border);border-radius:16px;margin-bottom:16px;scroll-margin-top:12px}
+#lessons summary{cursor:pointer;display:grid;gap:8px;padding:26px 68px 26px 28px;position:relative;line-height:1.5;color:var(--muted)}
+#lessons summary::-webkit-details-marker{display:none}
+#lessons strong{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.25;color:var(--ink)}
+#lessons summary:after{content:'+';position:absolute;right:24px;top:24px;font-size:1.6rem;color:var(--accent)}
+#lessons details[open] summary:after{content:'−'}
+#lessons details:hover,#lessons details[open]{border-color:var(--accent)}
+#lessons .lesson{border-top:1px solid var(--border);padding:26px}
+#lessons aside{background:var(--page)}
+@media(max-width:1100px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}#filters label:first-child,#filters button{grid-column:1/-1}#lessons summary{padding:20px 44px 20px 18px}#lessons summary:after{right:15px}#lessons .lesson{padding:16px}}
+@media print{.intro,#filters,#count,#lessons details:not([open]),#lessons summary:after{display:none}#lessons details,#lessons .lesson,#lessons aside,#lessons summary{border:0;padding:0 0 12px}}
+</style></head>
 <body><header><a class="brand" href="./" aria-label="OpenSportSense home"><img src="assets/branding/opensportsense-wordmark.png" width="804" height="268" alt="OpenSportSense"></a><a class="home-link" href="./">Home</a>
 <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
 <nav id="navigation" aria-label="Main navigation"><a href="play.html">Play</a>
@@ -14,16 +33,50 @@
 <a href="deploy.html">Deploy</a>
 <a href="about.html">About</a>
 </nav></header>
-<main><div class="intro"><span class="eyebrow">Teach &amp; learn</span><h1>How consistent is your <em>reaction time?</em></h1><p>Grade 6 · 45 minutes · Mathematics and physical education</p></div>
+<main><div class="intro"><span class="eyebrow">Teach &amp; learn</span><h1>Explore <em>lessons.</em></h1><p>Find a sports activity for your class. Open a lesson to see the teaching steps or print a copy.</p></div>
+<form id="filters" role="search">
+<label>Search lessons<input type="search" name="query" placeholder="Topic, tool or standard"></label>
+<label>Grade level<select name="grade"><option value="">All grades</option><option value="0">Kindergarten</option><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
+<label>Format<select name="format"><option value="">All formats</option><option value="Browser">Browser only</option><option value="Hands-on">Hands-on only</option><option>Browser + hands-on</option></select></label>
+<label>Subject<select name="subject"><option value="">All subjects</option><option>Math</option><option>Science</option><option>Computer science</option><option>Data science</option></select></label>
+<label>Time available<select name="minutes"><option value="">Any length</option><option value="15">Up to 15 min</option><option value="30">Up to 30 min</option><option value="45">Up to 45 min</option><option value="60">Up to 60 min</option></select></label>
+<button type="reset">Reset</button></form>
+<p role="status" id="count"></p><div id="lessons"><details name="lesson-library" id="reaction-time" data-min="6" data-max="6" data-time="45" data-subject="Math" data-format="Browser + hands-on">
+<summary><span class="label">Grade 6 · 45 min · Math · Browser + hands-on</span><strong>How consistent is your reaction time?</strong><span>Plot ten attempts and decide whether your fastest time tells the whole story.</span><small>Webcam, graph paper and pencil</small></summary>
 <div class="lesson"><aside><h2>Lesson plan</h2><p>Students will build a dot plot and use the spread of the data to explain why a single attempt can be misleading.</p>
 <p>Plan for pairs, a webcam and browser, graph paper and a pencil. Use anonymous trial numbers. Students can also plot the sample data below.</p>
-<a class="button" id="lesson-app" href="play.html">Open ReactionTimeCV ↗</a> <button onclick="window.print()">Print lesson</button></aside>
+<a class="button" data-app="ReactionTimeCV" href="play.html">Open ReactionTimeCV ↗</a> <button onclick="window.print()">Print lesson</button></aside>
 <div><h3>Predict · 5 min</h3><p>Ask whether your reaction time will be the same on every attempt. What might change it?</p>
 <h3>Collect · 15 min</h3><p>Choose one game mode. After a practice round, one partner plays while the other records ten displayed reaction times in milliseconds. Switch roles. Keep the target layout, camera position and lighting the same.</p>
 <h3>Plot · 15 min</h3><p>Draw a number line and stack a dot for each observation. Compare the fastest time with the middle of the group. How far apart are the fastest and slowest trials?</p>
 <p>Sample times in ms<br>330, 350, 340, 390, 350, 370, 340, 360, 350, 420</p>
 <h3>Reflect · 10 min</h3><p>Ask students to defend a typical reaction time with two observations from their plot. What might the camera or software add to the measured time?</p>
-<h3>Standards connection</h3><p><a class="text-link" href="https://www.thecorestandards.org/Math/Content/SP/">Common Core Math 6.SP.B.4 ↗</a> asks students to display numerical data on a number line. This lesson uses a dot plot.</p></div></div></main>
+<h3>Standards connection</h3><p><a class="text-link" href="https://www.thecorestandards.org/Math/Content/SP/">Common Core Math 6.SP.B.4 ↗</a> asks students to display numerical data on a number line. This lesson uses a dot plot.</p></div></div>
+</details>
+<details name="lesson-library" id="tally" data-min="0" data-max="2" data-time="15" data-subject="Math" data-format="Hands-on">
+<summary><span class="label">Grades K–2 · 15 min · Math · Hands-on</span><strong>Which target gets the most hits?</strong><span>Count successful tosses and compare two groups of results.</span><small>Beanbag, two floor targets and paper</small></summary>
+<div class="lesson"><aside><h2>Lesson plan</h2><p>Count successful tosses and compare two groups of results.</p><p>Beanbag, two floor targets and paper</p><button onclick="window.print()">Print lesson</button></aside><div><h3>Set up</h3><p>Make two targets on the floor. Predict which one will get more hits.</p><h3>Investigate</h3><p>From one marked spot, take five gentle underhand tosses at each target. A partner makes one tally for every hit.</p><h3>Reflect</h3><p>Count the marks. Draw one circle per hit in two rows. Which row has more, and by how many?</p></div></div>
+</details>
+<details name="lesson-library" id="bounce" data-min="3" data-max="5" data-time="25" data-subject="Science" data-format="Hands-on">
+<summary><span class="label">Grades 3–5 · 25 min · Science · Hands-on</span><strong>Does a higher drop mean a higher bounce?</strong><span>Test a prediction by changing drop height and keeping the ball and surface the same.</span><small>Ball, ruler and removable tape</small></summary>
+<div class="lesson"><aside><h2>Lesson plan</h2><p>Test a prediction by changing drop height and keeping the ball and surface the same.</p><p>Ball, ruler and removable tape</p><button onclick="window.print()">Print lesson</button></aside><div><h3>Set up</h3><p>Mark 30 cm and 60 cm beside a wall. Predict the height of the first bounce for each drop.</p><h3>Investigate</h3><p>Drop the ball without pushing it three times from each mark. Have a partner estimate the first rebound height to the nearest 5 cm. Record all six results.</p><h3>Reflect</h3><p>Compare the two sets. Explain why two drops from the same height might produce different measurements.</p></div></div>
+</details>
+<details name="lesson-library" id="game" data-min="4" data-max="8" data-time="30" data-subject="Computer science" data-format="Browser">
+<summary><span class="label">Grades 4–8 · 30 min · Computer science · Browser</span><strong>Design a scoring rule</strong><span>Build a game that awards points for a movement, then test the rule.</span><small>GameBallStudio simulator</small></summary>
+<div class="lesson"><aside><h2>Lesson plan</h2><p>Build a game that awards points for a movement, then test the rule.</p><p>GameBallStudio simulator</p><a class="button" data-app="GameBallStudio" href="explore.html">Open GameBallStudio ↗</a> <button onclick="window.print()">Print lesson</button></aside><div><h3>Set up</h3><p>Open the simulator and choose a movement event. Write a rule for how the score should change when it happens.</p><h3>Investigate</h3><p>Use the programming blocks to implement the rule. Predict the score for a sequence of five events, including two that should earn no points. Run that sequence.</p><h3>Reflect</h3><p>Trade with a partner. Find a sequence that challenges the rule, revise it and explain the change.</p></div></div>
+</details>
+<details name="lesson-library" id="passing" data-min="6" data-max="8" data-time="30" data-subject="Math" data-format="Hands-on">
+<summary><span class="label">Grades 6–8 · 30 min · Math · Hands-on</span><strong>Where do passes land?</strong><span>Map passing accuracy and distinguish a consistent pattern from an accurate one.</span><small>Soft ball, wall target, tape and paper</small></summary>
+<div class="lesson"><aside><h2>Lesson plan</h2><p>Map passing accuracy and distinguish a consistent pattern from an accurate one.</p><p>Soft ball, wall target, tape and paper</p><button onclick="window.print()">Print lesson</button></aside><div><h3>Set up</h3><p>Divide a wall target into nine equal zones. Mark a throwing line and choose a zone to aim for.</p><h3>Investigate</h3><p>In a clear practice area, make ten gentle passes. Record each landing zone or miss on a paper grid. Repeat from another distance.</p><h3>Reflect</h3><p>Compare the fraction of hits and the spread of marks at both distances. Can a group of passes cluster together but miss the target?</p></div></div>
+</details>
+<details name="lesson-library" id="tennis" data-min="7" data-max="12" data-time="40" data-subject="Data science" data-format="Browser">
+<summary><span class="label">Grades 7–12 · 40 min · Data science · Browser</span><strong>Where does a tennis rally change direction?</strong><span>Code a rally twice and compare how two observers interpret the same play.</span><small>TennisReportCV and a short tennis clip</small></summary>
+<div class="lesson"><aside><h2>Lesson plan</h2><p>Code a rally twice and compare how two observers interpret the same play.</p><p>TennisReportCV and a short tennis clip</p><a class="button" data-app="TennisReportCV" href="explore.html">Open TennisReportCV ↗</a> <button onclick="window.print()">Print lesson</button></aside><div><h3>Set up</h3><p>Load a short rally you have permission to use. Agree on what counts as a change in direction, such as a switch from crosscourt to down the line.</p><h3>Investigate</h3><p>Independently record the shot number and direction of each hit. Mark uncertain calls and compare notes with a partner.</p><h3>Reflect</h3><p>Divide matching labels by all shots reviewed. Refine one ambiguous rule and repeat the comparison. Did agreement improve?</p></div></div>
+</details>
+<details name="lesson-library" id="sensor" data-min="9" data-max="12" data-time="50" data-subject="Data science" data-format="Browser + hands-on">
+<summary><span class="label">Grades 9–12 · 50 min · Data science · Browser + hands-on</span><strong>Can a sensor tell a catch from a bounce?</strong><span>Use acceleration data to test a classification rule on new trials.</span><small>GameBallLab, compatible smart ball and Web Bluetooth browser</small></summary>
+<div class="lesson"><aside><h2>Lesson plan</h2><p>Use acceleration data to test a classification rule on new trials.</p><p>GameBallLab, compatible smart ball and Web Bluetooth browser</p><a class="button" data-app="GameBallLab" href="explore.html">Open GameBallLab ↗</a> <button onclick="window.print()">Print lesson</button></aside><div><h3>Set up</h3><p>Connect the ball. Collect five gentle catches and five bounces, logging each event and its peak acceleration.</p><h3>Investigate</h3><p>Pick a threshold from the first ten trials. Collect ten more events in mixed order and use the threshold to predict each event type.</p><h3>Reflect</h3><p>Compare predictions with observed events. Count false positives and missed catches. What other feature could help separate the two?</p></div></div>
+</details></div></main>
 <footer><a href="./">OpenSportSense</a><div class="links"><a href="play.html">Play</a>
 <a href="explore.html">Explore</a>
 <a href="educators.html" aria-current="page">Educators</a>
@@ -32,4 +85,45 @@
 <a href="deploy.html">Deploy</a>
 <a href="about.html">About</a>
 <a href="https://github.com/aaron-ragsdale/OpenSportSense">GitHub ↗</a></div></footer>
-<script src="catalog.js"></script><script src="tools.js"></script></body></html>
+<script src="catalog.js"></script><script>
+const form=document.querySelector('#filters');
+const lessons=[...document.querySelectorAll('#lessons details')];
+function matchesLesson(d,text,{grade,format,subject,minutes,query}){
+  return (grade==='' || (+grade>=+d.min && +grade<=+d.max)) &&
+    (!format || format===d.format) && (!subject || subject===d.subject) &&
+    (!minutes || +d.time<=+minutes) &&
+    query.toLowerCase().trim().split(/\s+/).every(word=>text.includes(word));
+}
+function filterLessons(){
+  const filters=Object.fromEntries(new FormData(form));
+  let count=0;
+  for(const lesson of lessons){
+    lesson.hidden=!matchesLesson(lesson.dataset,lesson.textContent.toLowerCase(),filters);
+    if(lesson.hidden) lesson.open=false;
+    else count++;
+  }
+  document.querySelector('#count').textContent=count ? count+' of '+lessons.length+' lessons' : 'No matching lessons. Try a different grade or reset the filters.';
+}
+for(const lesson of lessons){
+  lesson.addEventListener('toggle',()=>{
+    if(lesson.open) for(const other of lessons) if(other!==lesson) other.open=false;
+  });
+  const link=lesson.querySelector('[data-app]');
+  if(link) link.href=tools.find(tool=>tool.name===link.dataset.app)?.app || 'explore.html';
+}
+function openLinkedLesson(){
+  const selected=lessons.find(item=>'#'+item.id===location.hash);
+  if(selected){
+    form.reset();
+    filterLessons();
+    selected.open=true;
+    selected.scrollIntoView();
+  }
+}
+form.oninput=form.onchange=filterLessons;
+form.onsubmit=event=>event.preventDefault();
+form.onreset=()=>requestAnimationFrame(filterLessons);
+window.addEventListener('hashchange',openLinkedLesson);
+filterLessons();
+openLinkedLesson();
+</script></body></html>
