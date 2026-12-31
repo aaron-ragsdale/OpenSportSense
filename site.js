@@ -5,7 +5,7 @@ function expand(open) {
   navigation.classList.toggle('open',open);
   menu.textContent = open ? 'Close' : 'Menu';
 }
-const compactNav = matchMedia('(max-width: 1100px)');
+const compactNav = matchMedia('(max-width: 1280px)');
 compactNav.addEventListener('change', () => expand(false));
 document.querySelector('header').addEventListener('focusout', event => {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) expand(false);
@@ -18,7 +18,7 @@ document.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('click',event => {
-  if (event.target !== menu) expand(false);
+  if (!menu.contains(event.target) && !navigation.contains(event.target)) expand(false);
 });
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {

@@ -26,6 +26,16 @@ for build links and current validation status. These project repositories retain
 their designs and firmware. Hardware integration into the shared Hub remains
 planned, and PCB revisions require physical testing.
 
+### Hardware website
+
+The [Hardware page](hardware.html) uses the six entries in `catalog.js` for
+the gallery, homepage previews and developer build links. The checked-in
+engineering previews in `assets/hardware/` come from the project repositories
+(see [preview sources and photo instructions](assets/hardware/README.md)).
+To add an assembled-build photo, place it in that directory and set the
+corresponding entry's `photo` and `photoAlt` fields. The gallery automatically
+uses the engineering preview if there is no photo or the photo fails to load.
+
 ## Deployment options
 
 | Mode | Typical setup | Data and connectivity | Cost model |
