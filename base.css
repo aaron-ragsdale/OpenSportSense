@@ -142,3 +142,5 @@ a:focus-visible,.filter button:focus-visible,.comparison:focus-visible{outline:3
 @media(max-width:1100px){.demo-stat{padding:6px 0}.demo-metrics{padding:8px 10px}.demo-trace{height:28px}}
 @media(max-width:480px){.demo-layout{grid-template-columns:minmax(0,1fr) minmax(90px,27%)}.demo-top,.demo-bottom{padding:8px}.demo-metrics{padding:3px 6px}.demo-stat{padding:5px 0}.demo-chart{padding-top:5px;gap:4px}.demo-trace{height:23px}}
 
+
+.hardware-stage{display:block;color:var(--ink);font-weight:700;margin-bottom:6px}

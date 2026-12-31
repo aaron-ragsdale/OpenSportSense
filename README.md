@@ -10,6 +10,22 @@ The website in this repository is static HTML/CSS/JavaScript. Open `index.html` 
 
 The product directory has optional client-side filters. Listings distinguish apps, hardware projects and prototypes. Website links are not a unified runtime. The `hub/` directory contains the first local storage backend prototype; it is separate from the static website and is not deployed as a Cloudflare API.
 
+## Hardware in development
+
+OpenSportSense includes six complementary physical projects:
+
+- [Shot Tracker](https://github.com/aaron-ragsdale/ShotTracker): backboard camera and microphone; Rev B PCB.
+- [Ball Tracker](https://github.com/aaron-ragsdale/BallTracker): computer-vision-guided sideline phone mount with encoded DC gearmotor; Rev B PCB.
+- [Reaction Pods](https://github.com/aaron-ragsdale/ReactionTimePods): four illuminated targets and local dashboard; working V1 prototype.
+- [Motion Capture](https://github.com/aaron-ragsdale/MotionCaptureHub): wearable and equipment IMU sensing, plus the planned DIY GameBall extension.
+- [PassRing](https://github.com/aaron-ragsdale/PassRing): basketball passing, speed and rim-impact sensing; Rev C PCB.
+- [Speed Gates](https://github.com/aaron-ragsdale/SpeedGatesHub): modular infrared timing gates; Rev B PCB.
+
+See the [hardware portfolio and integration roadmap](hub/README.md#hardware-projects)
+for build links and current validation status. These project repositories retain
+their designs and firmware. Hardware integration into the shared Hub remains
+planned, and PCB revisions require physical testing.
+
 ## Deployment options
 
 | Mode | Typical setup | Data and connectivity | Cost model |

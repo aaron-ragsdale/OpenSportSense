@@ -8,17 +8,20 @@ for (const tool of tools) tool.access = tool.app ? 'Open app' : tool.source ? 'P
 function card(t,mode) {
   const launch = mode==='play';
   const source = t.source && !launch ? '<a href="'+t.source+'">View source ↗</a>' : '';
-  const app = t.app && mode!=='dev' ? '<a href="'+t.app+'">'+(launch?'Play now':'Open app')+' ↗</a>' : '';
-  return '<article class="tile"><span class="label">'+t.label+'</span><h3>'+t.name+'</h3><p>'+t.description+'</p><div class="setup">'+t.setup+'</div><div class="actions">'+app+source+(!app&&!source?'Project details forthcoming':'')+'</div></article>';
+  const app = t.app && mode!=='dev' ? '<a href="'+t.app+'">'+(launch?'Play now':(t.appLabel||'Open app'))+' ↗</a>' : '';
+  const stage = t.stage ? '<strong class="hardware-stage">'+t.stage+'</strong>' : '';
+  return '<article class="tile"><span class="label">'+t.label+'</span><h3>'+t.name+'</h3><p>'+t.description+'</p><div class="setup">'+stage+t.setup+'</div><div class="actions">'+app+source+(!app&&!source?'Project details forthcoming':'')+'</div></article>';
 }
 function renderCatalog(){
   const lesson=document.querySelector('#lesson-app');
   if(lesson) lesson.href=tools.find(t=>t.name==='ReactionTimeCV').app;
-  const grid=document.querySelector('[data-list]');
-  if(!grid) return;
+  document.querySelectorAll('[data-list]').forEach(renderGrid);
+}
+function renderGrid(grid){
   const mode=grid.dataset.list;
-  const form=document.querySelector('#filters');
-  const list=tools.filter(t=>({all:true,featured:t.feature,play:t.play,dev:!!t.source})[mode]);
+  const form=mode==='all' ? document.querySelector('#filters') : null;
+  const list=tools.filter(t=>({all:true,featured:t.feature,play:t.play,dev:!!t.source,hardware:t.hardware})[mode]);
+  if(mode==='hardware') list.sort((a,b)=>a.hardwareOrder-b.hardwareOrder);
   function display(items){grid.innerHTML=items.map(t=>card(t,mode)).join('');}
   if(form){
     const selects=[...form.querySelectorAll('select')];

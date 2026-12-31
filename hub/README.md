@@ -4,6 +4,45 @@ Local-first infrastructure for OpenSportSense. The Hub is a local server that ca
 eventually host apps, bridge hardware devices, and keep shared workspace history.
 It can run on a Raspberry Pi or another Linux/macOS/Windows machine with Python.
 
+## Hardware projects
+
+These six projects form the OpenSportSense hardware development portfolio. The
+individual repositories own their hardware designs, firmware and build notes.
+The Hub is a future connection and session-storage layer, not a replacement for
+the device controllers.
+
+| Project | What it does | Current development status |
+| --- | --- | --- |
+| [Shot Tracker](https://github.com/aaron-ragsdale/ShotTracker) | Backboard-mounted 5 MP camera and I2S microphone for detecting shot attempts and outcomes. | [Rev B PCB](https://github.com/aaron-ragsdale/ShotTracker/tree/main/hardware/rev-b); rear-mounted ESP32-S3 with design checks passed; assembly and shot-classification validation pending. |
+| [Ball Tracker](https://github.com/aaron-ragsdale/BallTracker) | Sideline motorized phone mount; phone video feeds a local computer vision model, which sends pan commands to an ESP32. | [Rev B PCB](https://github.com/aaron-ragsdale/BallTracker/tree/main/hardware/rev-b); nominal 6 V, DC gearmotor and encoder; mechanical, firmware and tracking validation pending. |
+| [Reaction Pods](https://github.com/aaron-ragsdale/ReactionTimePods) | Four wired illuminated targets with an ESP32-hosted reaction-time dashboard. | Working V1 prototype; build documentation still being improved. |
+| [Motion Capture](https://github.com/aaron-ragsdale/MotionCaptureHub) + DIY GameBall | IMU-based movement sensing for wearables and equipment, with a planned instrumented ball extension. | Sensor firmware and [web dashboard](https://aaron-ragsdale.github.io/MotionCaptureHub/) available; board validation ongoing; DIY ball extension planned. |
+| [PassRing](https://github.com/aaron-ragsdale/PassRing) | IR beam timing for passes and speed, piezo/IMU inputs for rim impacts and RGB feedback. | Rev C PCB design checks passed; physical and detection validation pending. [Dashboard / demo](https://aaron-ragsdale.github.io/PassRing/). |
+| [Speed Gates](https://github.com/aaron-ragsdale/SpeedGatesHub) | Modular modulated-IR timing gates for elapsed times, splits and speed. | Rev B PCB and simulated trials available; optical testing, firmware compatibility and synchronized live timing validation pending. |
+
+**Design direction:** reuse removable development boards where the electrical
+and mechanical interfaces match (for example, the 30-pin ESP32-WROOM carriers in
+BallTracker and PassRing), while keeping project-specific sensors and controllers.
+The Shot Tracker uses a different ESP32-S3 board. The DIY GameBall is a planned
+extension, distinct from the existing GameBallLab and GameBallStudio apps for
+compatible smart balls.
+
+### Planned device integration
+
+- Keep device-specific timing, sensing and motor control on the microcontroller;
+  keep camera inference on an appropriate local client where needed.
+- Preserve devices' existing standalone Wi-Fi or BLE paths. Add Hub bridges only
+  after validation of each device and its transport.
+- Define device capabilities and versioned event messages, including source,
+  timestamps, calibration and session identifiers.
+- Pilot shared local session storage with a working device before integrating
+  more hardware. Validate reconnect behavior, timing, motor fail-safe behavior,
+  physical safety and data privacy before school deployment.
+
+PCB checks and firmware source availability do not establish physical safety or
+performance. No live integration of all six projects with the Hub has been
+implemented.
+
 ## v0.1: local storage prototype
 
 This first increment implements a SQLite data store and authenticated HTTP API.
