@@ -7,7 +7,7 @@ const tools = [
     "sport": "Multisport",
     "purpose": "Train",
     "gear": "Camera",
-    "app": "https://aaron-ragsdale.github.io/ReactionTimeCV/",
+    "app": "/reaction-time/",
     "source": "https://github.com/aaron-ragsdale/ReactionTimeCV",
     "play": true,
     "feature": true,

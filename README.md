@@ -69,3 +69,9 @@ This repository contains the public website and the initial Hub backend under [`
 ## Hub storage prototype
 
 See [`hub/README.md`](hub/README.md) for the setup, SQLite storage API, tests and Raspberry Pi first-run instructions. Run `cd hub` before following the setup commands. The prototype is loopback-only and has no live browser SDK adapter, device bridges, or cloud sync yet. Do not use it for real student records or expose it on a school network before the deployment and security work is completed.
+
+## Reaction Time
+
+Serve /reaction-time/ directly from this site. The GitHub Pages version remains available for existing bookmarks. Browser settings, camera permissions and scores are origin-specific. Use Export JSON and Import JSON in the game's high scores to transfer records.
+
+To refresh from a reviewed ReactionTimeCV checkout, run `python3 scripts/sync-reaction-time.py ../ReactionTimeCV` and commit the changes. Review new runtime dependencies when updating the file list.
